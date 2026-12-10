@@ -1,0 +1,15 @@
+name: Build IPA
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/checkout@v7
+      - run: unzip -o PipDesk-source.zip -d src
+      - run: bash src/build.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: PipDesk-ipa
+          path: src/PipDesk.ipa
